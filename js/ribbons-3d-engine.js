@@ -119,22 +119,27 @@
 
     drawKineticTypography() {
       const ctx = this.ctx;
-      const cx = this.width / 2;
       const cy = this.height / 2;
-      const fontSize = Math.max(84, Math.min(this.width * 0.16, 220));
-      const skew = (this.mouse.active ? (this.mouse.x / this.width) * 0.14 : 0) + Math.sin(this.time * 0.7) * 0.03;
+      const fontSize = Math.max(42, Math.min(this.width * 0.085, 110));
+      const skew = (this.mouse.active ? (this.mouse.x / this.width) * 0.12 : 0) + Math.sin(this.time * 0.7) * 0.03;
 
       ctx.save();
-      ctx.translate(cx, cy);
-      ctx.transform(1, 0, skew, 1, 0, 0);
       ctx.font = `900 ${fontSize}px 'Syne', 'Inter', sans-serif`;
+      const text = 'ON AIR 24/7';
+      const textWidth = ctx.measureText(text).width;
+      const totalTravel = this.width + textWidth;
+      const speed = 95; // px por segundo
+      const x = this.width + textWidth / 2 - ((this.time * speed) % totalTravel);
+
+      ctx.translate(x, cy);
+      ctx.transform(1, 0, skew, 1, 0, 0);
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.lineWidth = 1.5;
-      ctx.strokeStyle = 'rgba(0, 255, 102, 0.09)';
+      ctx.lineWidth = 1.25;
+      ctx.strokeStyle = 'rgba(0, 255, 102, 0.11)';
       ctx.fillStyle = 'rgba(255, 255, 255, 0.025)';
-      ctx.fillText('ON AIR 24/7', 0, 0);
-      ctx.strokeText('ON AIR 24/7', 0, 0);
+      ctx.fillText(text, 0, 0);
+      ctx.strokeText(text, 0, 0);
       ctx.restore();
     }
 
