@@ -5,19 +5,22 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
-  --bg: #0c0608;
-  --panel: #1a0e14;
-  --panel-2: #22131a;
-  --coral: #ff5a5f;
-  --coral-bright: #ff7b7f;
-  --amber: #f5a623;
-  --amber-bright: #ffc04d;
-  --cyan: #4dd0e1;
-  --text: #f5ebe0;
-  --text-dim: #8a7a72;
-  --text-soft: #c8b8ab;
-  --border: rgba(245, 166, 35, 0.15);
-  --border-hi: rgba(245, 166, 35, 0.4);
+  --bg: #080a0d;
+  --panel: #14181e;
+  --panel-2: #242b33;
+  --metal-hi: #dce3ea;
+  --metal-mid: #8e9aa8;
+  --metal-dark: #0e1116;
+  --coral: #ff2a3c;
+  --coral-bright: #ff5765;
+  --amber: #b8c4d0;
+  --amber-bright: #e6edf5;
+  --cyan: #38d9f5;
+  --text: #eef2f6;
+  --text-dim: #7f8b99;
+  --text-soft: #b9c3cf;
+  --border: rgba(190, 205, 222, 0.22);
+  --border-hi: rgba(226, 236, 247, 0.55);
   --mono: 'SF Mono', Consolas, Monaco, 'Courier New', monospace;
   --serif: Georgia, 'Times New Roman', serif;
   --sans: 'Inter', system-ui, -apple-system, sans-serif;
@@ -42,8 +45,8 @@ body {
   inset: 0;
   z-index: 0;
   background-image:
-    linear-gradient(rgba(245, 166, 35, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(245, 166, 35, 0.04) 1px, transparent 1px);
+    linear-gradient(rgba(180, 200, 220, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(180, 200, 220, 0.045) 1px, transparent 1px);
   background-size: 32px 32px;
   mask-image: radial-gradient(ellipse at center, #000 20%, transparent 80%);
   -webkit-mask-image: radial-gradient(ellipse at center, #000 20%, transparent 80%);
@@ -52,13 +55,13 @@ body {
 .light {
   position: absolute;
   border-radius: 50%;
-  filter: blur(100px);
-  opacity: 0.35;
+  filter: blur(110px);
+  opacity: 0.28;
   animation: lightMove 25s ease-in-out infinite;
 }
-.light-1 { width: 500px; height: 500px; background: radial-gradient(circle, #ff5a5f, transparent 70%); top: -180px; left: -150px; }
-.light-2 { width: 400px; height: 400px; background: radial-gradient(circle, #f5a623, transparent 70%); bottom: -150px; right: -120px; animation-delay: -8s; }
-.light-3 { width: 350px; height: 350px; background: radial-gradient(circle, #4dd0e1, transparent 70%); top: 50%; left: 60%; opacity: 0.15; animation-delay: -16s; }
+.light-1 { width: 500px; height: 500px; background: radial-gradient(circle, #ff2a3c, transparent 70%); top: -180px; left: -150px; }
+.light-2 { width: 420px; height: 420px; background: radial-gradient(circle, #8e9aa8, transparent 70%); bottom: -150px; right: -120px; animation-delay: -8s; }
+.light-3 { width: 350px; height: 350px; background: radial-gradient(circle, #38d9f5, transparent 70%); top: 50%; left: 60%; opacity: 0.14; animation-delay: -16s; }
 @keyframes lightMove {
   0%, 100% { transform: translate(0, 0) scale(1); }
   50%      { transform: translate(50px, -40px) scale(1.1); }
@@ -106,14 +109,22 @@ body {
   z-index: 2;
   width: 100%;
   max-width: 900px;
-  background: linear-gradient(180deg, var(--panel-2) 0%, var(--panel) 100%);
-  border: 2px solid var(--border);
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(165deg, #2d3540 0%, #1b2028 45%, #11151b 100%);
+  border: 2px solid rgba(205, 218, 232, 0.32);
   border-radius: 18px;
   box-shadow:
-    0 40px 100px rgba(0, 0, 0, 0.8),
-    0 0 0 1px rgba(255, 255, 255, 0.03) inset,
-    0 2px 0 rgba(255, 200, 130, 0.1) inset,
-    0 -2px 0 rgba(0, 0, 0, 0.5) inset;
+    0 40px 100px rgba(0, 0, 0, 0.88),
+    0 0 0 1px rgba(255, 255, 255, 0.08) inset,
+    0 2px 0 rgba(235, 244, 255, 0.25) inset,
+    0 -3px 0 rgba(0, 0, 0, 0.75) inset;
   overflow: hidden;
 }
 
