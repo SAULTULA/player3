@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#040806">
+  <meta name="theme-color" content="#050508">
   <meta name="description" content="Radio Gracia y Paz — Radio cristiana online, transmitiendo esperanza las 24 horas.">
 
   <link rel="manifest" href="./manifest.json">
@@ -16,164 +16,124 @@
   <meta name="apple-mobile-web-app-title" content="Gracia y Paz">
 
   <title>Radio Gracia y Paz — Radio Online Cristiana 24/7</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&family=Syne:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/variables.css">
   <link rel="stylesheet" href="./css/styles.css">
 </head>
 <body>
 
-  <div class="bg-grid"></div>
-  <div class="bg-lights">
-    <span class="light light-1"></span>
-    <span class="light light-2"></span>
-    <span class="light light-3"></span>
-  </div>
+  <!-- Lienzo 3D de Cintas Cinéticas Elásticas y Tipografía 3D -->
+  <canvas id="ribbonsCanvas" class="ribbons-canvas" aria-label="Visualización 3D de cintas elásticas"></canvas>
+  <div class="ribbons-vignette" aria-hidden="true"></div>
 
-  <button id="btnInstall" class="btn-install" hidden>
-    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
-      <path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/>
-    </svg>
-    <span>INSTALAR APP</span>
-  </button>
+  <!-- Capa UI Principal -->
+  <div class="ribbons-shell">
 
-  <!-- ════════ CONSOLA ════════ -->
-  <div class="console" id="console">
-
-    <!-- TOP BAR -->
-    <div class="console-top">
-      <div class="brand-tag">
-        <img src="./image/logo.png" alt="logo">
-        <div>
-          <strong>RADIO GRACIA Y PAZ</strong>
-          <small>RADIO ONLINE · 24/7</small>
-        </div>
+    <!-- Barra Superior -->
+    <header class="ribbons-topbar" aria-label="Cabecera del reproductor">
+      <div class="ribbons-brand">
+        <span class="ribbons-brand__orb" id="ledLive" aria-hidden="true"></span>
+        <span class="ribbons-brand__title">RADIO GRACIA Y PAZ</span>
+        <span class="ribbons-brand__badge">ON AIR 24/7</span>
       </div>
-      <div class="status-bar">
-        <span class="status-item">
-          <span class="led" id="ledLive"></span>
-          LIVE
-        </span>
-        <span class="status-item" id="clock">--:--:--</span>
-        <button class="btn-share" id="btnShare" title="Compartir radio" aria-label="Compartir radio">
+
+      <div class="ribbons-topbar__actions">
+        <span class="ribbons-clock" id="clock">--:--:--</span>
+        <button id="btnShare" type="button" class="ribbons-action-pill" title="Compartir radio" aria-label="Compartir radio">
           <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
             <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/>
           </svg>
+          <span>COMPARTIR</span>
         </button>
-      </div>
-    </div>
-
-    <!-- BODY -->
-    <div class="console-body">
-
-      <!-- ZONA INFO -->
-      <div class="zone-info">
-        <div class="track-display" aria-live="polite">
-          <span class="track-label">AHORA SUENA</span>
-          <h2 class="track-title" id="songTitle">RADIO EN VIVO</h2>
-          <p class="track-artist" id="songArtist">Radio Gracia y Paz</p>
-        </div>
-
-        <div class="spectrum">
-          <span class="spec-label">ESPECTRO DE AUDIO</span>
-          <canvas id="waveform"></canvas>
-        </div>
-
-        <div class="stats-grid">
-          <div class="stat">
-            <span class="stat-label">SEÑAL</span>
-            <span class="stat-value" id="signalStatus">—</span>
-            <span class="stat-unit">online</span>
-          </div>
-          <div class="stat stat--whatsapp">
-            <a
-              id="btnWhatsapp"
-              class="btn-whatsapp"
-              href="https://wa.me/541166508379?text=Hola%20Radio%20Gracia%20y%20Paz%2C%20los%20escucho%20y%20quiero%20comunicarme%20🙏"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Contactar por WhatsApp"
-            >
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-                <path d="M20.52 3.48A11.9 11.9 0 0 0 12.05 0C5.5 0 .2 5.3.2 11.85c0 2.09.55 4.13 1.6 5.93L0 24l6.4-1.68a11.86 11.86 0 0 0 5.65 1.44h.01c6.55 0 11.85-5.3 11.85-11.85 0-3.17-1.23-6.15-3.39-8.43z"/>
-              </svg>
-              <span>ESCRIBINOS</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- ZONA DIAL -->
-      <div class="zone-dial">
-        <div class="dial">
-          <div class="dial-inner">
-            <img src="./image/logo.png" alt="Cover" id="discCover">
-          </div>
-          <div class="dial-ticks" id="dialTicks"></div>
-          <div class="dial-needle" id="dialNeedle"></div>
-        </div>
-        <div class="dial-caption">
-          <span class="dial-caption-dot"></span>
-          <span>TRANSMISIÓN ONLINE · HD</span>
-        </div>
-      </div>
-
-      <!-- ZONA CONTROLES -->
-      <div class="zone-controls">
-        <div class="controls-title">PANEL DE CONTROL</div>
-
-        <button class="btn-power" id="btnPlay">
-          <div class="spinner"></div>
-          <span class="power-label" id="powerLabel">PLAY</span>
-          <svg viewBox="0 0 24 24" id="playIcon">
-            <path d="M8 5v14l11-7z"/>
+        <button id="btnInstall" type="button" class="ribbons-action-pill ribbons-action-pill--accent" hidden>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+            <path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/>
           </svg>
+          <span>INSTALAR APP</span>
         </button>
+      </div>
+    </header>
 
-        <div class="ctl-row">
-          <button class="ctl-btn" id="btnMute">
+    <!-- Centro / Dock Flotante del Reproductor -->
+    <main class="ribbons-hero-center">
+      <section id="console" class="ribbons-dock" aria-label="Consola de control de radio">
+
+        <!-- Cabecera del Dock -->
+        <div class="ribbons-dock__head">
+          <div class="ribbons-vinyl">
+            <img src="./image/logo.png" alt="Carátula Radio Gracia y Paz" id="discCover">
+            <div class="ribbons-vinyl__center" aria-hidden="true"></div>
+          </div>
+          <div class="ribbons-dock__track-info" aria-live="polite">
+            <span id="signalStatus" class="ribbons-dock__live-chip">EN ESPERA · PAUSA</span>
+            <h2 id="songTitle" class="ribbons-dock__title">RADIO EN VIVO</h2>
+            <p id="songArtist" class="ribbons-dock__sub">Radio Gracia y Paz · Transmisión Online 24/7</p>
+          </div>
+        </div>
+
+        <!-- Espectro de Audio -->
+        <div class="ribbons-spectrum-wrap">
+          <canvas id="waveform" class="ribbons-spectrum-canvas"></canvas>
+        </div>
+
+        <!-- Controles Principales -->
+        <div class="ribbons-dock__transport">
+          <button id="btnMute" type="button" class="ribbons-ctrl-btn" aria-label="Silenciar" title="Silenciar (M)">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" id="muteIcon">
               <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/>
             </svg>
-            <span>MUTE</span>
           </button>
 
-          <button class="ctl-btn" id="btnVolume">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-              <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/>
+          <button id="btnPlay" type="button" class="ribbons-ctrl-btn ribbons-ctrl-btn--play" aria-label="Reproducir radio">
+            <div class="spinner"></div>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" id="playIcon">
+              <path d="M8 5.14v14l11-7-11-7z"/>
             </svg>
-            <span>VOL</span>
           </button>
+
+          <a
+            id="btnWhatsapp"
+            class="ribbons-ctrl-btn ribbons-ctrl-btn--wa"
+            href="https://wa.me/541166508379?text=Hola%20Radio%20Gracia%20y%20Paz%2C%20los%20escucho%20y%20quiero%20comunicarme%20🙏"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Contactar por WhatsApp"
+            title="Escribinos por WhatsApp"
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M20.52 3.48A11.9 11.9 0 0 0 12.05 0C5.5 0 .2 5.3.2 11.85c0 2.09.55 4.13 1.6 5.93L0 24l6.4-1.68a11.86 11.86 0 0 0 5.65 1.44h.01c6.55 0 11.85-5.3 11.85-11.85 0-3.17-1.23-6.15-3.39-8.43z"/>
+            </svg>
+          </a>
         </div>
 
-        <div class="vol-slider" id="volumePop">
-          <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.8">
-          <span class="vol-value" id="volValue">80</span>
+        <!-- Volumen -->
+        <div class="ribbons-dock__volume">
+          <span class="ribbons-vol-label">VOL</span>
+          <input type="range" id="volumeSlider" class="ribbons-slider" min="0" max="1" step="0.01" value="0.8" aria-label="Volumen">
+          <span id="volValue" class="ribbons-vol-val">80%</span>
         </div>
-      </div>
 
-    </div>
-
-    <!-- BOTTOM -->
-    <div class="console-bottom">
-      <div class="verse-line">
-        <span class="verse-icon">✝</span>
-        <div class="verse-scroll">
-          <p id="verseText">Cargando versículo...</p>
+        <!-- Versículo del día -->
+        <div class="ribbons-verse">
+          <span class="ribbons-verse__icon">✝</span>
+          <p id="verseText" class="ribbons-verse__text">Cargando versículo...</p>
+          <span id="verseRef" class="ribbons-verse__ref">—</span>
         </div>
-        <span class="verse-ref" id="verseRef">—</span>
-      </div>
 
-      <div class="credits-line">
-        <a class="ksm" href="https://ksmservicios.com.ar" target="_blank" rel="noopener">
-          <img src="./image/ksm.png" alt="KSM" onerror="this.style.display='none'">
-          <span>ksmservicios.com.ar</span>
-        </a>
-        <a class="wa" href="https://wa.me/5490000000000?text=Hola%20KSM%20Servicios,%20quiero%20contratar%20una%20radio%20web" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor">
-            <path d="M20.52 3.48A11.9 11.9 0 0 0 12.05 0C5.5 0 .2 5.3.2 11.85c0 2.09.55 4.13 1.6 5.93L0 24l6.4-1.68a11.86 11.86 0 0 0 5.65 1.44h.01c6.55 0 11.85-5.3 11.85-11.85 0-3.17-1.23-6.15-3.39-8.43z"/>
-          </svg>
-          <span>CONTRATAR</span>
-        </a>
-      </div>
-    </div>
+      </section>
+    </main>
+
+    <!-- Barra Inferior -->
+    <footer class="ribbons-bottombar">
+      <span>RADIO GRACIA Y PAZ · UNA RADIO CON PROPÓSITO</span>
+      <a class="ribbons-ksm" href="https://ksmservicios.com.ar" target="_blank" rel="noopener">
+        <img src="./image/ksm.png" alt="KSM" onerror="this.style.display='none'">
+        <span>ksmservicios.com.ar</span>
+      </a>
+    </footer>
 
   </div>
 
@@ -183,6 +143,7 @@
     <source src="https://stream.zeno.fm/mfer4shs398uv" type="audio/mpeg">
   </audio>
 
+  <script src="./js/ribbons-3d-engine.js"></script>
   <script src="./js/app.js"></script>
   <script src="./js/pwa.js"></script>
 </body>

@@ -8,6 +8,13 @@ const ZENO_MOUNT = 'mfer4shs398uv';
 const API_URL    = 'https://api.zeno.fm/mounts/metadata/subscribe/' + ZENO_MOUNT;
 const ITUNES_API = 'https://itunes.apple.com/search';
 
+// -------- MOTOR 3D RIBBONS --------
+const ribbonsCanvas = document.getElementById('ribbonsCanvas');
+const ribbonsEngine = (ribbonsCanvas && window.Ribbons3DEngine)
+  ? new window.Ribbons3DEngine(ribbonsCanvas)
+  : null;
+if (ribbonsEngine) ribbonsEngine.start();
+
 // -------- ELEMENTOS DOM --------
 const audio         = document.getElementById('audioPlayer');
 const consoleEl     = document.getElementById('console');
@@ -281,6 +288,12 @@ function animateSpectrum() {
     waveformCtx.fillRect(i * (ancho + gap), h - altura, ancho, altura);
   }
 
+  if (ribbonsEngine) {
+    const bass = useFallback ? (Math.sin(nowSec * 3) * 0.3 + 0.4) : (dataArray[2] / 255);
+    const energy = useFallback ? 0.45 : (totalEnergy / (dataArray.length * 255));
+    ribbonsEngine.setAudioMetrics(bass, energy);
+  }
+
   vizRAF = requestAnimationFrame(animateSpectrum);
 }
 
@@ -436,7 +449,7 @@ if (volumeSlider) {
     const v = parseFloat(volumeSlider.value);
     audio.volume = v;
     localStorage.setItem(VOL_KEY, String(v));
-    if (volValue) volValue.textContent = Math.round(v * 100);
+    if (volValue) volValue.textContent = Math.round(v * 100) + '%';
 
     if (v > 0 && isMuted) {
       isMuted = false;
@@ -617,8 +630,8 @@ window.addEventListener('online', () => {
 document.addEventListener('keydown', (e) => {
   if (e.target.tagName === 'INPUT') return;
   if (e.code === 'Space')     { e.preventDefault(); togglePlay(); }
-  if (e.code === 'ArrowUp')   { e.preventDefault(); audio.volume = Math.min(1, audio.volume + 0.1); if (volumeSlider) volumeSlider.value = audio.volume; if (volValue) volValue.textContent = Math.round(audio.volume * 100); }
-  if (e.code === 'ArrowDown') { e.preventDefault(); audio.volume = Math.max(0, audio.volume - 0.1); if (volumeSlider) volumeSlider.value = audio.volume; if (volValue) volValue.textContent = Math.round(audio.volume * 100); }
+  if (e.code === 'ArrowUp')   { e.preventDefault(); audio.volume = Math.min(1, audio.volume + 0.1); if (volumeSlider) volumeSlider.value = audio.volume; if (volValue) volValue.textContent = Math.round(audio.volume * 100) + '%'; }
+  if (e.code === 'ArrowDown') { e.preventDefault(); audio.volume = Math.max(0, audio.volume - 0.1); if (volumeSlider) volumeSlider.value = audio.volume; if (volValue) volValue.textContent = Math.round(audio.volume * 100) + '%'; }
   if (e.code === 'KeyM')      { if (btnMute) btnMute.click(); }
 });
 
@@ -630,7 +643,7 @@ if (!Number.isNaN(savedVol) && savedVol >= 0 && savedVol <= 1 && volumeSlider) {
   volumeSlider.value = String(savedVol);
 }
 audio.volume = parseFloat(volumeSlider.value);
-if (volValue) volValue.textContent = Math.round(audio.volume * 100);
+if (volValue) volValue.textContent = Math.round(audio.volume * 100) + '%';
 if (signalStatus) signalStatus.textContent = navigator.onLine ? 'EN ESPERA' : 'SIN RED';
 drawIdleSpectrum();
 

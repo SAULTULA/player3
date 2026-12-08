@@ -4,13 +4,15 @@
    v2 — Bump de versión para forzar actualización de caché (fix botón instalar)
    ================================================================== */
 
-const CACHE_NAME = 'graciaypaz-v5';
+const CACHE_NAME = 'graciaypaz-v6';
 
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './manifest.json',
+  './css/variables.css',
   './css/styles.css',
+  './js/ribbons-3d-engine.js',
   './js/app.js',
   './js/pwa.js',
   './image/logo.png',
