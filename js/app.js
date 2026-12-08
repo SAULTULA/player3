@@ -271,11 +271,11 @@ function animateSpectrum() {
     }
     const altura = (avg / 255) * h;
 
-    // Gradiente coral → ámbar
+    // Gradiente verde cinético
     const grad = waveformCtx.createLinearGradient(0, h, 0, h - altura);
-    grad.addColorStop(0, '#ff5a5f');
-    grad.addColorStop(0.6, '#f5a623');
-    grad.addColorStop(1, '#ffc04d');
+    grad.addColorStop(0, '#059669');
+    grad.addColorStop(0.6, '#10b981');
+    grad.addColorStop(1, '#00ff88');
 
     waveformCtx.fillStyle = grad;
     waveformCtx.fillRect(i * (ancho + gap), h - altura, ancho, altura);
@@ -571,10 +571,13 @@ if ('mediaSession' in navigator) {
 // ================================================================
 if (btnShare) {
   btnShare.addEventListener('click', async () => {
+    const appUrl = window.location.origin.startsWith('http')
+      ? window.location.origin + window.location.pathname
+      : 'https://saultula.github.io/player3/';
     const shareData = {
       title: 'Radio Gracia y Paz',
       text: 'Escucha Radio Gracia y Paz — Radio cristiana online 24/7 🙏',
-      url: window.location.href
+      url: appUrl
     };
     if (navigator.share) {
       try {
@@ -584,8 +587,8 @@ if (btnShare) {
       }
     } else if (navigator.clipboard) {
       try {
-        await navigator.clipboard.writeText(window.location.href);
-        showToast('Enlace copiado al portapapeles');
+        await navigator.clipboard.writeText(appUrl);
+        showToast('Enlace de la app copiado');
       } catch {
         showToast('Copia la URL desde tu navegador');
       }
